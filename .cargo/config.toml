@@ -1,0 +1,4 @@
+[alias]
+# `cargo solve day03` runs day 3 on inputs/day03.txt
+# `cargo solve day03 inputs/day03.ex.txt` runs it on another file
+solve = "run --release --quiet --bin"
