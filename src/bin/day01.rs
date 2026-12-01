@@ -22,8 +22,24 @@ fn part1(input: &str) -> u64 {
 }
 
 fn part2(input: &str) -> u64 {
-    let _ = input;
-    0
+    let nums: Vec<&str> = input.lines().collect();
+    let mut counts: HashMap<&str, u64> = HashMap::new();
+
+    for n in nums {
+        *counts.entry(n.trim()).or_insert(0) += 1;
+    }
+
+    let mut top_three: [(u64, u64); 3] = [(0, 10000000); 3];
+    for (key, val) in &counts {
+        let mut cur = (key.parse::<u64>().expect("Not a valid number"), *val);
+        for i in 0..top_three.len() {
+            if cur.1 < top_three[i].1 {
+                std::mem::swap(&mut top_three[i], &mut cur);
+            }
+        }
+    }
+
+    top_three[0].0 * top_three[1].0 * top_three[2].0
 }
 
 fn main() {
@@ -67,6 +83,6 @@ mod tests {
 
     #[test]
     fn part2_example() {
-        assert_eq!(part2(EXAMPLE), 0);
+        assert_eq!(part2(EXAMPLE), 193050);
     }
 }
